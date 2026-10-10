@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #05070B;
+  color: #f1f5f9;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism and technical glows */
+.glass-panel {
+  background: rgba(11, 15, 23, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(255, 107, 0, 0.35);
+  box-shadow: 0 8px 30px rgba(255, 107, 0, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.glass-panel-orange {
+  background: rgba(14, 18, 28, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 107, 0, 0.22);
+  box-shadow: 0 10px 40px -10px rgba(255, 107, 0, 0.15), inset 0 1px 0 rgba(255, 200, 150, 0.1);
+}
+
+.glow-orange {
+  text-shadow: 0 0 16px rgba(255, 107, 0, 0.65), 0 0 32px rgba(255, 107, 0, 0.25);
+}
+
+.glow-amber {
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Lightning Shimmer Animation */
+@keyframes lightningShimmer {
+  0%, 100% {
+    opacity: 0.85;
+    filter: brightness(1) contrast(1.05);
+  }
+  24% {
+    opacity: 0.9;
+    filter: brightness(1.08) contrast(1.1);
+  }
+  25% {
+    opacity: 1;
+    filter: brightness(1.25) contrast(1.18);
+  }
+  26% {
+    opacity: 0.82;
+    filter: brightness(0.98);
+  }
+  68% {
+    opacity: 0.88;
+  }
+  70% {
+    opacity: 0.98;
+    filter: brightness(1.2);
+  }
+  72% {
+    opacity: 0.85;
+  }
+}
+
+.animate-lightning-shimmer {
+  animation: lightningShimmer 8s ease-in-out infinite;
+}
+
+@keyframes warmPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+.animate-warm-pulse {
+  animation: warmPulse 5s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #171F2E;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+}

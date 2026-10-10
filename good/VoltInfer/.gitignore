@@ -1,0 +1,18 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local data & reports
+bench_report.json
+bench_results.json
+*.log
+
+# Environment & IDEs
+.env
+.venv
+env/
+venv/
+.vscode/
+.idea/
